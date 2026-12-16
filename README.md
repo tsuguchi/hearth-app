@@ -87,6 +87,25 @@ Java（Firebase Emulator が使う）と Node.js が必要。
 - `npm run deploy:rules`: Security Rules とインデックスを本番の Firebase に反映する
 - `npm run admin -- メールアドレス`: Emulator で、その人に運営者の印（admin）を付ける。付けた後にページを読み込み直すと、「運営者の画面」が出る
 
+## 見本版
+
+ログインせずに、だれでも試せる版。開くとすぐ「ゲスト」としてタイムラインが出る。架空の 4 人（なつ・はる・あき・ふゆ）の投稿・コメント・メッセージが入っていて、ゲストが投稿やメッセージをすると、少しあとに架空の人からいいねや短い返事が届く（毎回ではない）。
+
+- 作り方: 本番のソースは変えず、組み立てるときに Firebase と一部のモジュール（API・メッセージの暗号化・端末の鍵など）を `src/demo/` の見本用に差し替える（`vite.demo.config.ts`）。画面の文のうち、暗号化や通報の送り先を説明しているものも、見本版の説明に差し替える
+- データ: このブラウザの中だけに保存し、どこにも送らない（localStorage の `hearth-demo:v1`、写真は IndexedDB）。画面のいちばん上の帯の［最初の状態に戻す］で、見本の状態に戻る
+- 見本の写真: `scripts/demo/draw_photos.py`（Python・NumPy・Pillow）で描いた風景の絵 15 枚（`src/demo/photos/`）。`python scripts/demo/draw_photos.py` で描き直せる
+- `npm run dev:demo`: 見本版の開発サーバー（http://localhost:5311 。Emulator は要らない）
+- `npm run build:demo`: 見本版を `dist-demo/` に組み立てる
+- `npm run test:demo`: 見本版の置き場・API・返事の仕組みのテスト（`tests-demo/`。Emulator は要らない）
+- `npm run deploy:demo`: 見本版を組み立てて、本番とは別の Worker（`hearth-demo`、設定は `wrangler.demo.jsonc`）に公開する。画面のファイルを配るだけで、API・R2・Firebase は使わない
+
+本番との違い:
+
+- ログイン・登録・メールアドレスの確認・プロフィールを決める画面はない（その URL を開くと、タイムラインに移る）
+- ログアウト・アカウントの削除・招待のリンクの作成・通報・メッセージの端末を外す操作は、押すと「見本版では使えません」と知らせる。運営者の画面はない
+- メッセージは暗号化せずに保存する。本番では止めているメッセージも、見本版では使える
+- 利用規約とプライバシーポリシーは、見本版の説明（`src/demo/legal/`）に差し替える
+
 ## ブランチの使い方
 
 | ブランチ | 役割 |
