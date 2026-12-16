@@ -1,0 +1,10 @@
+# 見本版の静的アセットに付けるヘッダー（本番の public/_headers の代わり。vite.demo.config.ts の publicDir）
+# 見本版はどこにも通信しないので、本番の _headers で許している外部への通信先も許さない（自分のサイトだけ）
+#   img-src blob: data:          … ブラウザに保存した写真（blob:）と、写真を読み込めないときの代わりの絵（data:）
+#   style-src 'unsafe-inline'    … React の style 属性（写真の縦横の比）に必要
+#   font-src data:               … 組み立てのときに CSS へ埋め込まれる小さな書体のファイル
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

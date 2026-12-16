@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* 見本版（README.md の「見本版」）だけのファイルは、本番の CSS の材料にしない */
+@source not "./demo";
+@source not "../scripts/demo";
+@source not "../tests-demo";
+@source not "../vite.demo.config.ts";
+@source not "../vitest.demo.config.ts";
+@source not "../tsconfig.demo.json";
+@source not "../wrangler.demo.jsonc";
+
 /* 配色は DESIGN.md の 2 章。コントラスト比を確かめた値なので、変えるときは計算し直す */
 :root {
   --bg: #fbf7f2;
