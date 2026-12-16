@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // 見本版（ログインなしで試せる版）。npm run deploy:demo で手動で公開する。
+  // 本番（wrangler.jsonc の hearth-app）とは別の Worker。画面のファイルを配るだけで、API・R2・Firebase は使わない
+  "name": "hearth-demo",
+  "compatibility_date": "2026-11-10",
+  "assets": {
+    "directory": "./dist-demo",
+    // SPA なので、どの URL でも index.html を返す
+    "not_found_handling": "single-page-application"
+  }
+}

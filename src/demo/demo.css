@@ -1,0 +1,120 @@
+/* 見本版だけの見た目（案内の帯・短い知らせ・帯のぶんの高さの調整）。
+   src/demo のファイルは本番の CSS（Tailwind）の材料にしない（src/index.css の @source not）ので、
+   Tailwind のクラスは使わず、ここに書く。色は本番と同じ変数（src/index.css）を使い、暗い配色にも合わせる */
+
+.demo-banner {
+  background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  border-bottom: 1px solid var(--divider);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.demo-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.375rem 1rem;
+}
+
+.demo-banner__text {
+  margin: 0;
+}
+
+/* 押せる部分は 44px 以上（本番の部品と同じ。DESIGN.md） */
+.demo-banner__reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.demo-banner__reset:hover {
+  background-color: var(--bg);
+}
+
+.demo-banner__reset[aria-disabled='true'] {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+/* 帯のぶん、アプリの「画面の高さいっぱい」を縮める。帯の高さは DemoBanner が測った値（文字の折り返しで変わる）。
+   縮めないと、中身が少ない画面でも帯の高さぶんだけ縦に動いてしまう */
+.demo-app .min-h-dvh {
+  min-height: calc(100dvh - var(--demo-banner-height, 0px));
+}
+
+/* パソコンの左の切り替え（AppShell。画面の高さいっぱいで上に貼り付く）。
+   いちばん上では帯の下から画面の下まで、帯が隠れるまで下に動かしたら画面の高さいっぱいにする */
+@media (width >= 48em) {
+  .demo-app nav.h-dvh {
+    height: calc(100dvh - var(--demo-banner-height, 0px));
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .demo-app nav.h-dvh {
+      animation: demo-side-nav linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 var(--demo-banner-height, 0px);
+    }
+  }
+}
+
+@keyframes demo-side-nav {
+  to {
+    height: 100dvh;
+  }
+}
+
+/* 短い知らせ。スマホでは下の切り替えの上、パソコンでは画面の下に出す。ダイアログより手前に出す */
+.demo-notice {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  z-index: 2147483000;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+@media (width >= 48em) {
+  .demo-notice {
+    bottom: 2rem;
+  }
+}
+
+.demo-notice__body {
+  max-width: 32rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--text);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.6;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  animation: demo-notice-in 160ms ease-out;
+}
+
+@keyframes demo-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

@@ -13,7 +13,11 @@
     "test": "firebase emulators:exec --only auth,firestore --project demo-hearth \"vitest run\"",
     "deploy": "npm run build && wrangler deploy",
     "admin": "node scripts/make-admin-emulator.mjs",
-    "deploy:rules": "firebase deploy --only firestore"
+    "deploy:rules": "firebase deploy --only firestore",
+    "dev:demo": "vite --config vite.demo.config.ts",
+    "build:demo": "tsc -b && vite build --config vite.demo.config.ts",
+    "deploy:demo": "npm run build:demo && wrangler deploy -c wrangler.demo.jsonc",
+    "test:demo": "vitest run --config vitest.demo.config.ts"
   },
   "dependencies": {
     "@fontsource/noto-sans-jp": "^5.3.1",
